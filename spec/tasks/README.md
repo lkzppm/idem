@@ -15,6 +15,7 @@ are the day-to-day view under it.
 | [`docs.md`](docs.md) | Documentation pages | `app/docs/*`, `components/docs/*`, `content/docs/*`, `lib/markdown.tsx`, `app/styles/docs.css` |
 | [`results.md`](results.md) | Benchmarks (E1, E2, E5) and the benchmarks page | `experiments/*`, `packages/sim` CLI, `app/benchmarks/*`, `components/results/*`, `app/styles/results.css` |
 | [`review.md`](review.md) | Cross-cutting review rounds and their fixes | findings, by area |
+| [`presentation.md`](presentation.md) | The presentation deck (ADR-039) | `app/presentation/*`, `components/presentation/*`, `lib/presentation/*`, `app/styles/presentation.css` |
 | [`ndn.md`](ndn.md) | Native NDN binding (ADR-026) and its runs against NFD | `packages/ndn/*`, `experiments/ndn/*` |
 
 Paths under `components/`, `app/`, `lib/` are in `apps/web/`.

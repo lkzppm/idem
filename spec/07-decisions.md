@@ -1049,3 +1049,26 @@ the origin sees on held and refused calls.
   [P-8.7]. Remaining limit: bounded staleness inside the tolerance (E5 `replay/in-tolerance@*`).
 - **Q7 — `authContext` supplied by a consumer.** Resolved by ADR-033: the edge always derives its own
   and ignores any `authContext` in a received Interest [P-8.4].
+
+## ADR-039 — A presentation tab: the core idea as a short deck
+**Context.** The author has to present the core idea of the project to a research supervisor: what it
+proposes, which gap in the state of the art it fills, how it works and how it is evaluated, technically
+and with citations. The site had the pieces (landing figures, docs, benchmarks) but no linear,
+projectable telling of them.
+**Decision.** A fourth tab, `/presentation` ("Apresentação"), is a deck of sixteen slides laid out at
+1280 × 720 and scaled to fit, with keyboard, swipe, hash and full-screen navigation (spec 04 §1.2). Its
+text lives in one dictionary in both languages and cites the bibliography by key, so every source on a
+slide is an entry of `spec/08-references.md` (tested). It quotes the literature only where spec 00
+does, and shows the project's own numbers only on one slide, computed from `lib/results/data.json` like
+`/benchmarks` (golden rule 5). The scope slide states the formulation agreed with the author on
+2026-12-08: the mechanism applies to any read-only remote call, and this work instantiates and evaluates
+it for LLM tool calls over MCP; agent-to-agent communication is out of scope. Transitions and loops use
+the project's cartoon vocabulary (halftone, packets that squash, a seal that stamps) and the landing's
+motion kit; the forwarder and stack figures are reused as they are.
+**Consequences.** The deck follows the spec and the results: a rerun changes the results slide, a
+removed reference fails a test. On a phone the header hides the tab (three tabs is the budget at
+390 px) and the footer links to the page. The academic report and the class slides of M7 can start
+from this deck but are still to be written.
+Alternatives: a PDF made outside the site (rejected: it would drift from the spec and the results); a
+slide library (rejected: one more dependency for what a page and the motion kit already do); a route
+under `/docs` (rejected: a deck is read in order, full screen, not browsed).

@@ -113,6 +113,10 @@
   .nav-tab {
     padding: 0 8px;
   }
+  /* The presentation is made for a wide screen; on a phone it stays reachable from the footer. */
+  .nav-tab[data-wide] {
+    display: none;
+  }
   .nav-tabs:not([data-story]) .nav-tab[aria-current="page"]::after {
     left: 6px;
     right: 6px;

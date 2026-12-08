@@ -101,6 +101,7 @@ export async function SiteFooter() {
     { href: "/sandbox", label: t.links.sandbox },
     { href: "/docs", label: t.links.docs },
     { href: "/benchmarks", label: t.links.results },
+    { href: "/presentation", label: t.links.presentation },
     { href: "/brand", label: t.links.brand },
   ];
   const profiles = [
@@ -109,7 +110,7 @@ export async function SiteFooter() {
     { href: AUTHOR.linkedin, label: "LinkedIn", icon: <LinkedInIcon /> },
   ];
   return (
-    <HideOn routes={["/sandbox"]}>
+    <HideOn routes={["/sandbox", "/presentation"]}>
       <footer className="site-footer">
         <HalftoneBand />
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
