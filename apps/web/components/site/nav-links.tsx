@@ -10,10 +10,12 @@ import { gooTo } from "./goo";
 import { Logo } from "./logo";
 import { type StoryTab, TabStory } from "./tab-story";
 
+/** `wide`: shown only from 640 px up (a phone's header has room for three tabs). */
 const TABS = [
-  { href: "/sandbox", key: "sandbox" },
-  { href: "/docs", key: "docs" },
-  { href: "/benchmarks", key: "results" },
+  { href: "/sandbox", key: "sandbox", wide: false },
+  { href: "/docs", key: "docs", wide: false },
+  { href: "/benchmarks", key: "results", wide: false },
+  { href: "/presentation", key: "presentation", wide: true },
 ] as const;
 
 /** The tab a pathname belongs to; `null` for home and for pages outside the tabs. */
@@ -142,6 +144,7 @@ export function NavLinks() {
             onFocus={() => hoverTo(i)}
             onBlur={hoverOut}
             className="nav-tab"
+            data-wide={tab.wide ? "" : undefined}
           >
             <span
               ref={(el) => {

@@ -13,6 +13,7 @@ Vercel Functions.
 | `/sandbox` (Live example) | Browser agents over real HTTP through the deployed edge to the deployed producer (ADR-016) | `/api/edge/*`, `/api/producer/*`, `@idem/gateway` `IdemClient` |
 | `/docs`, `/docs/<slug>` | Docs: the single tab for the protocol and the library docs (§4, ADR-022). `/docs` is the introduction; `/spec` permanently redirects to `/docs/protocol` | Markdown read at render time: `apps/web/content/docs/<locale>/<slug>.md`, and `spec/01-protocol.md`, `spec/07-decisions.md`, `spec/08-references.md` rendered as they are |
 | `/benchmarks` | One story about IDEM on real NDN, then the evidence behind it (§1.1). The tab was "Results"; `/results` redirects here | `apps/web/lib/results/data.json`, exported from `experiments/results` by `pnpm sim -- export-web` |
+| `/presentation` | A short deck on the core idea, for a supervisor or a class (§1.2, ADR-039) | `apps/web/lib/i18n/messages/presentation.ts`; citations from `spec/08-references.md`; the results slide from `apps/web/lib/results/data.json` |
 | `/api/producer/*` | Demo producer: IDEM HTTP endpoints + `/api/producer/mcp` (MCP) | static corpus `apps/web/corpus/` |
 | `/api/edge/*` | Edge gateway (IDEM HTTP: interest, call, manifest, tools) | `@idem/gateway` |
 | `/api/mcp` | Edge gateway as a plain MCP endpoint (any MCP client) | `@idem/mcp` |
@@ -82,6 +83,33 @@ the committed run folders; no figure is typed in.
 - **Mini navbar.** The same `SectionNav` as the home page (§5.1): `/` and `/benchmarks` are the routes
   that mount it, and the page only marks its sections with `id`, `data-nav-section` and
   `data-nav-label`.
+
+
+### 1.2 Presentation (`/presentation`, ADR-039)
+
+A deck of sixteen short slides that states the core idea: the context and the three gaps in MCP, the
+measured repetition, the thesis, names, signed Data and the manifest, the forwarder, the two bindings,
+the state of the art as a matrix, the claim, the scope (a general mechanism, a specific application;
+not agent-to-agent communication), the evaluation and its hypotheses, the results so far, what is open,
+and the references.
+
+- **Frame.** Every slide is laid out at 1280 × 720 and scaled to the space under the header, or to the
+  whole screen (F, or the button). Arrows, Space, Page Up/Down, Home/End and a swipe move; the hash
+  names the slide (`#4`), so a link opens on it. The footer is hidden on this route; on a phone the
+  header has no room for a fourth tab, so the tab shows from 640 px up and the footer links to the page.
+- **Motion.** The old slide slides out the way the deck moves, a band of halftone sweeps across, and
+  the new slide's parts rise in one after another. In the player bar a blue Interest runs from the old
+  dot to the new one, which lights yellow when it lands. Figures loop while their slide is on screen
+  and restart on every visit: plain MCP against IDEM (one PIT entry, one run, a CS hit), the
+  canonicalization of two spellings into one name (computed in the page by `@idem/core`), a signed
+  Data crossing an untrusted cache intact and then altered, and the scope. The forwarder and stack
+  figures are the landing's. Reduced motion cross-fades and shows each figure's still frame.
+- **Sources.** Slide text cites `[KEY]` entries of `spec/08-references.md`, rendered as links to the
+  docs' references, with an author–year line at the foot of each slide and the ABNT entries on the last
+  one. A test fails if a key is not in the bibliography or if the two languages cite different sources.
+- **Numbers.** Figures from the literature are the ones spec 00 §1 quotes, with the same sources. The
+  project's own numbers appear only on the results slide, read from `lib/results/data.json` with the
+  same functions and sentences as `/benchmarks`; the hypothesis statuses are `computeVerdicts`.
 
 ## 2. Sandbox (`/sandbox`)
 

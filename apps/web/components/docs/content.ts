@@ -77,6 +77,11 @@ export async function loadDoc(
   return english === undefined ? undefined : { markdown: english, kind: "fallback" };
 }
 
+/** The bibliography's Markdown (`spec/08-references.md`), for pages that list entries themselves. */
+export async function referenceSource(): Promise<string> {
+  return (await read(path.join(SPEC_DIR, "08-references.md"))) ?? "";
+}
+
 /** The keys of the bibliography (`spec/08-references.md`), so `[KEY]` links only to real entries. */
 export const referenceKeys = cache(async (): Promise<ReadonlySet<string>> => {
   const src = (await read(path.join(SPEC_DIR, "08-references.md"))) ?? "";

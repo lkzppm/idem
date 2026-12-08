@@ -93,6 +93,7 @@ Each milestone ends with its acceptance criteria met and the checklist ticked.
 - [ ] Report following `templates/PADRAO-RELATORIOS.md` in `../listas/YYYY-MM-DD_Projeto-IDEM/`
 - [ ] Figures from `experiments/plots`, captions citing run ids
 - [ ] ABNT reference list from `08-references.md`
+- [x] `/presentation`: a short deck on the core idea, for the research supervisor (ADR-039, 2026-12-08)
 - [ ] Slides / live demo of the sandbox for the class
 - [ ] Option, not a commitment: a paper for the SBRC 2027 main track (registration 11 Jan 2027, submission 18 Jan 2027, 14 pages)
 
